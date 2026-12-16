@@ -1,148 +1,114 @@
-# ChitralEstate
+# ChitralEstate — Python Edition
 
-ChitralEstate is a full-stack real-estate web application prototype built with **React, Vite, Redux Toolkit, Tailwind CSS, Node.js, Express, and MongoDB**. The repository currently contains a React client and an Express API with basic account registration and sign-in flows.
+A full-stack property discovery and listing application built with **Python, Flask, SQLAlchemy, Flask-Login, SQLite, Jinja2 and responsive CSS**. This branch replaces the original MERN implementation with a Python web application.
 
-The project is structured as a starting point for a property marketplace, but the checked-in implementation is not yet a complete listing or transaction platform. In particular, the current home, about, and profile pages are placeholders, and the API currently exposes basic authentication routes plus a simple test route.
+## Features
 
-## Current functionality
+- Account registration, password hashing, sign-in, sign-out and persistent login sessions.
+- Create, edit and delete property listings (owners only).
+- Browse available properties with keyword, city, property type and price filters.
+- Property detail pages with price, address, features and owner attribution.
+- Save and unsave favorite properties.
+- User dashboard for managing listings and saved properties.
+- Responsive layouts for desktop and mobile.
+- SQLite by default; configure another SQLAlchemy database URL through the environment.
+- Basic automated tests with pytest and a health endpoint.
 
-### Frontend
-
-- React 18 single-page application.
-- Client-side routing with React Router.
-- Sign-up and sign-in forms.
-- Redux Toolkit state for sign-in status.
-- Vite development server with a proxy for `/api` requests to the Express server.
-
-### Backend
-
-- Express API running on port `3000`.
-- MongoDB connection through Mongoose.
-- User model with username, email, password hash, and timestamps.
-- Registration endpoint that hashes passwords with bcryptjs.
-- Sign-in endpoint that verifies credentials and issues a JWT in an HTTP-only cookie.
-- Basic API test endpoint.
-
-## Technology stack
+## Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, Vite |
-| Routing | React Router |
-| State management | Redux Toolkit, React Redux, Redux Persist |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express 4 |
-| Database | MongoDB, Mongoose |
-| Authentication | bcryptjs, JSON Web Token |
-| Development | Nodemon, ESLint |
-
-## Repository layout
-
-```text
-ChitralEstate/
-├── api/
-│   ├── controllers/   # Authentication and user handlers
-│   ├── models/        # Mongoose schemas
-│   ├── routes/        # Express API routes
-│   ├── utils/         # Shared error utilities
-│   └── index.js       # API entry point
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── redux/
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── package.json       # Backend scripts and dependencies
-└── package-lock.json
-```
-
-## Requirements
-
-- Node.js and npm.
-- A MongoDB database (local instance or hosted cluster).
-- A modern web browser.
+| Application | Python 3.10+ / Flask |
+| ORM and database | Flask-SQLAlchemy / SQLite |
+| Authentication | Flask-Login / Werkzeug password hashing |
+| Views | Jinja2 templates |
+| UI | HTML, CSS and small amounts of browser-native JavaScript |
+| Configuration | python-dotenv |
+| Tests | pytest |
 
 ## Run locally
-
-### 1. Clone and install backend dependencies
 
 ```bash
 git clone https://github.com/didar-ali-deed/ChitralEstate.git
 cd ChitralEstate
-npm install
+git checkout python-full-stack-migration
+python -m venv .venv
 ```
 
-### 2. Configure environment variables
+Activate the virtual environment:
 
-Create a root-level `.env` file:
+- Windows PowerShell: `.venv\\Scripts\\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
 
-```dotenv
-MONGO=mongodb://127.0.0.1:27017/chitralestate
-JWT_SECRET=replace_with_a_long_random_secret
-```
-
-Use a strong, unique secret in development and production. Never commit the real `.env` file or expose the JWT secret in client-side code.
-
-### 3. Start the API
+Install dependencies and configure the application:
 
 ```bash
-npm run dev
+pip install -r requirements.txt
+cp .env.example .env
 ```
 
-The API listens on [http://localhost:3000](http://localhost:3000).
+Set a unique `SECRET_KEY` in `.env` before deployment. The default database is created under the Flask instance directory automatically on startup.
 
-Available routes in the current implementation:
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `POST` | `/api/auth/signup` | Create a user account |
-| `POST` | `/api/auth/signin` | Verify credentials and issue an authentication cookie |
-| `GET` | `/api/user/test` | Basic API connectivity check |
-
-### 4. Install and start the frontend
-
-Open a second terminal:
+Start the development server:
 
 ```bash
-cd client
-npm install
-npm run dev
+python run.py
 ```
 
-Vite prints the local development URL (normally [http://localhost:5173](http://localhost:5173)). Its development proxy forwards `/api` requests to the backend at `http://localhost:3000`.
+Open http://127.0.0.1:5000.
 
-### 5. Build the frontend
-
-From the `client/` directory:
+## Run tests
 
 ```bash
-npm run build
-npm run preview
+pytest
 ```
 
-## Important implementation notes
+## Project structure
 
-This README reflects the code currently present in the repository rather than planned features:
+```text
+ChitralEstate/
+├── app/
+│   ├── __init__.py          # Flask application factory and extensions
+│   ├── auth.py              # Registration, login and logout
+│   ├── models.py            # User, Property and favorites models
+│   ├── properties.py        # Property and profile routes
+│   ├── templates/
+│   │   ├── auth/
+│   │   └── properties/
+│   └── static/css/style.css
+├── tests/test_app.py
+├── config.py
+├── run.py
+├── requirements.txt
+└── .env.example
+```
 
-- The home, about, and profile page components currently render placeholder content.
-- The API does not yet expose property listing, search, filtering, image upload, booking, or payment endpoints.
-- The current sign-in and sign-up UI should be reviewed before deployment. For example, password fields should use password input types and form controls should have proper validation.
-- The authentication implementation should be hardened before production use, including input validation, duplicate-account handling, secure cookie settings, CSRF considerations, rate limiting, and consistent API response formats.
-- The server currently uses a fixed port in its entry point; production deployment should use environment-based configuration and an appropriate process manager.
+## Routes
 
-Do not treat this prototype as production-ready authentication or a live real-estate marketplace.
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/` | Public | Browse and filter properties |
+| GET/POST | `/signup` | Public | Register an account |
+| GET/POST | `/login` | Public | Sign in |
+| POST | `/logout` | Authenticated | Sign out |
+| GET | `/property/<id>` | Public | Property details |
+| GET/POST | `/property/new` | Authenticated | Publish a listing |
+| GET/POST | `/property/<id>/edit` | Owner | Edit a listing |
+| POST | `/property/<id>/delete` | Owner | Delete a listing |
+| POST | `/property/<id>/favorite` | Authenticated | Toggle saved listing |
+| GET | `/profile` | Authenticated | User dashboard |
+| GET | `/about` | Public | About page |
+| GET | `/health` | Public | Health check |
 
-## Roadmap
+## Deployment notes
 
-- Complete property listing creation, editing, and removal.
-- Add listing discovery, filters, and detail pages.
-- Add image upload with file validation and storage controls.
-- Implement protected routes and robust session handling.
-- Add automated API and frontend tests.
-- Document deployment, database migrations/backup strategy, and production configuration.
+This is a functional application foundation, not a fully hardened production service. Before public deployment:
 
-## License
+- Set a strong secret key and enable secure cookies behind HTTPS.
+- Add CSRF protection to every state-changing form and rate limiting to authentication endpoints.
+- Use a managed production database and migrations rather than relying on automatic `create_all()`.
+- Add validated image uploads backed by object storage; current listings accept an image URL only.
+- Add moderation, contact workflows, audit logging, backups and operational monitoring.
+- Review privacy, property verification and local legal requirements.
 
-The root `package.json` declares ISC. Review the repository and dependency licenses before redistributing the project.
+The default SQLite database is suitable for local development and small demos. For production, set `DATABASE_URL` to a supported SQLAlchemy connection string.
