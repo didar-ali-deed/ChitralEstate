@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Sign in | ChitralEstate{% endblock %}{% block content %}
+<section class="form-section"><div class="form-card"><p class="eyebrow">Welcome back</p><h1>Sign in to your account</h1><p class="muted">Manage your listings and saved properties.</p><form method="post" class="stack-form">
+<label>Email address<input type="email" name="email" required autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<label class="check-label"><input type="checkbox" name="remember"> Keep me signed in</label><button class="btn btn-block">Sign in</button></form>
+<p class="form-foot">New to ChitralEstate? <a href="{{ url_for('auth.signup') }}">Create an account</a></p></div></section>{% endblock %}

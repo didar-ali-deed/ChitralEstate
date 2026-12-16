@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Create account | ChitralEstate{% endblock %}{% block content %}
+<section class="form-section"><div class="form-card"><p class="eyebrow">Get started</p><h1>Create your account</h1><p class="muted">Join the local property community.</p><form method="post" class="stack-form">
+<label>Username<input name="username" required minlength="3" maxlength="40" autocomplete="username" value="{{ request.form.get('username','') }}"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"><small>Use at least 8 characters.</small></label>
+<button class="btn btn-block">Create account</button></form><p class="form-foot">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p></div></section>{% endblock %}

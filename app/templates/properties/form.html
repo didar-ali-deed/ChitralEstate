@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{% if listing %}Edit property{% else %}List a property{% endif %} | ChitralEstate{% endblock %}{% block content %}
+<section class="form-section wide"><div class="form-card"><p class="eyebrow">Property listing</p><h1>{% if listing %}Update your property{% else %}List your property{% endif %}</h1><p class="muted">Provide accurate information so buyers can make informed enquiries.</p>
+<form method="post" class="stack-form"><div class="form-grid">
+<label class="full">Listing title<input name="title" required maxlength="120" value="{{ request.form.get('title',listing.title if listing else '') }}"></label>
+<label>Price (PKR)<input name="price" type="number" min="1" step="1" required value="{{ request.form.get('price',listing.price if listing else '') }}"></label>
+<label>Property type<select name="property_type">{% for t in ['House','Apartment','Land','Commercial'] %}<option {% if request.form.get('property_type',listing.property_type if listing else 'House')==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label>Address<input name="address" required value="{{ request.form.get('address',listing.address if listing else '') }}"></label>
+<label>City<input name="city" required value="{{ request.form.get('city',listing.city if listing else 'Chitral') }}"></label>
+<label>Bedrooms<input name="bedrooms" type="number" min="0" value="{{ request.form.get('bedrooms',listing.bedrooms if listing else 0) }}"></label>
+<label>Bathrooms<input name="bathrooms" type="number" min="0" value="{{ request.form.get('bathrooms',listing.bathrooms if listing else 0) }}"></label>
+<label>Area (sq ft)<input name="area_sqft" type="number" min="0" value="{{ request.form.get('area_sqft',listing.area_sqft if listing else 0) }}"></label>
+<label class="full">Image URL (optional)<input type="url" name="image_url" placeholder="https://" value="{{ request.form.get('image_url',listing.image_url if listing else '') }}"></label>
+<label class="full">Description<textarea name="description" rows="6" required>{{ request.form.get('description',listing.description if listing else '') }}</textarea></label>
+</div><button class="btn btn-block">{% if listing %}Save changes{% else %}Publish property{% endif %}</button></form></div></section>{% endblock %}
